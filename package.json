@@ -1,17 +1,20 @@
 {
   "name": "test-automation-mcp-server",
   "version": "1.0.0",
-  "description": "An MCP server that lets AI assistants run test suites, read failures, look up test data and file Jira bugs.",
+  "description": "MCP server to run test suites, read failures, look up test data and file Jira bugs.",
   "license": "MIT",
   "author": "Harika Modali",
   "type": "module",
-  "bin": { "test-automation-mcp": "dist/index.js" },
+  "bin": {
+    "test-automation-mcp": "dist/index.js"
+  },
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "tsx src/index.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.0",
@@ -23,5 +26,31 @@
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
-  }
+  },
+  "mcpName": "io.github.hmodali2611/test-automation-mcp-server",
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "test-automation-triage/SKILL.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hmodali2611/test-automation-mcp-server.git"
+  },
+  "homepage": "https://github.com/hmodali2611/test-automation-mcp-server",
+  "bugs": {
+    "url": "https://github.com/hmodali2611/test-automation-mcp-server/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "test-automation",
+    "playwright",
+    "appium",
+    "junit",
+    "jira",
+    "ai-agents"
+  ]
 }

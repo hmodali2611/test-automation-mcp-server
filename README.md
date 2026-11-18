@@ -72,6 +72,32 @@ An environment that can run `npm install`, `npm test` and `npm run build`, as in
 
 ## Quick start
 
+### Install from npm
+
+Package `test-automation-mcp-server`, version 1.0.0. Use it without cloning, via npx, in Claude Desktop or Claude Code (`claude_desktop_config.json` / `.mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "test-automation": {
+      "command": "npx",
+      "args": ["-y", "test-automation-mcp-server", "/absolute/path/to/mcp-tests.config.json"],
+      "env": {
+        "JIRA_BASE_URL": "https://your-company.atlassian.net",
+        "JIRA_EMAIL": "you@company.com",
+        "JIRA_API_TOKEN": "..."
+      }
+    }
+  }
+}
+```
+
+Or install it globally with `npm install -g test-automation-mcp-server`, then run `test-automation-mcp /absolute/path/to/mcp-tests.config.json`.
+
+Leave the Jira variables out to keep `create_jira_bug` in draft mode (drafts go to `reports/jira-drafts/`).
+
+### Install from source
+
 ```bash
 npm install
 npm test          # 14 tests: JUnit parsing + every tool end to end over an in-memory MCP transport, plus Jira https guard

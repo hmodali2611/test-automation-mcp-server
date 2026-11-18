@@ -1,0 +1,60 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "MCP server to run test suites, read failures, look up test data and file Jira bugs.",
+  "name": "io.github.hmodali2611/test-automation-mcp-server",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "Jira Cloud base URL, e.g. https://your-company.atlassian.net. Omit to keep create_jira_bug in draft mode.",
+          "format": "string",
+          "isRequired": false,
+          "name": "JIRA_BASE_URL"
+        },
+        {
+          "description": "Jira account email.",
+          "format": "string",
+          "isRequired": false,
+          "name": "JIRA_EMAIL"
+        },
+        {
+          "description": "Jira API token. Omit to keep create_jira_bug in draft mode.",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": true,
+          "name": "JIRA_API_TOKEN"
+        }
+      ],
+      "identifier": "test-automation-mcp-server",
+      "packageArguments": [
+        {
+          "description": "Path to the test suites config JSON file",
+          "format": "filepath",
+          "isRequired": true,
+          "type": "positional",
+          "valueHint": "config"
+        }
+      ],
+      "registryType": "npm",
+      "runtimeArguments": [
+        {
+          "type": "positional",
+          "value": "-y"
+        }
+      ],
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.0.0"
+    }
+  ],
+  "repository": {
+    "id": "1440000437",
+    "source": "github",
+    "url": "https://github.com/hmodali2611/test-automation-mcp-server"
+  },
+  "title": "Test Automation MCP Server",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/hmodali2611/test-automation-mcp-server"
+}
